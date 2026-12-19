@@ -1,66 +1,66 @@
 /*
  * ============================================================
- * Problem Name : Count the Digits That Divide a Number
- * LeetCode ID  : 2520
+ * Problem Name : Find Numbers with Even Number of Digits
+ * LeetCode ID  : 1295
  * Category     : Basic Mathematics
  * Difficulty   : Easy
  * Language     : Java
  *
  * Problem Link:
- * https://leetcode.com/problems/count-the-digits-that-divide-a-number/
+ * https://leetcode.com/problems/find-numbers-with-even-number-of-digits/
  * ============================================================
  *
  * PROBLEM STATEMENT:
  *
- * Given an integer num, return the number of digits in num
- * that divide num evenly.
- *
- * A digit cannot be zero because division by zero is undefined.
+ * Given an array of integers nums, return how many of them
+ * contain an even number of digits.
  *
  * Example:
- * Input  : 1248
- * Output : 4
+ * Input  : [12, 345, 2, 6, 7896]
+ * Output : 2
  *
  * Explanation:
- * 1248 is divisible by 1, 2, 4 and 8.
+ * 12 contains 2 digits.
+ * 345 contains 3 digits.
+ * 2 contains 1 digit.
+ * 6 contains 1 digit.
+ * 7896 contains 4 digits.
+ *
+ * Therefore, 12 and 7896 have an even number of digits.
  *
  * ------------------------------------------------------------
  * INTUITION:
  *
- * Extract each digit from the original number and check
- * whether the original number is divisible by that digit.
+ * Traverse every element in the array and count the number
+ * of digits it contains.
  *
- * If the digit is non-zero and divides the original number
- * evenly, increment the counter.
+ * If the digit count is even, increment the result counter.
  *
  * ------------------------------------------------------------
  * APPROACH:
  *
- * 1. Store the original number in a temporary variable.
- * 2. Initialize a counter to 0.
- * 3. Extract the last digit using temp % 10.
- * 4. Check whether the digit is non-zero.
- * 5. Check whether num % last == 0.
- * 6. If both conditions are satisfied, increment the counter.
- * 7. Remove the last digit using temp / 10.
- * 8. Repeat until temp becomes 0.
- * 9. Return the counter.
+ * 1. Initialize a counter to 0.
+ * 2. Traverse the array using a for loop.
+ * 3. Store the current array element in a temporary variable.
+ * 4. Initialize a digit counter to 0.
+ * 5. Repeatedly divide the temporary number by 10.
+ * 6. Increment the digit counter after each division.
+ * 7. Check whether the digit count is even using % 2.
+ * 8. If even, increment the result counter.
+ * 9. Return the result counter.
  *
  * ------------------------------------------------------------
- * EDGE CASES:
+ * EXAMPLE:
  *
- * Input  : 7
- * Output : 1
- *
- * Input  : 1012
- * Output : 3
- *
- * Zero digits are skipped to avoid division by zero.
+ * Input  : [12, 345, 2, 6, 7896]
+ * Output : 2
  *
  * ------------------------------------------------------------
  * TIME COMPLEXITY:
  *
- * O(d), where d is the number of digits in num.
+ * O(n * d), where:
+ * n = Number of elements in the array.
+ * d = Maximum number of digits in an element.
  *
  * SPACE COMPLEXITY:
  *
@@ -69,34 +69,37 @@
  * ------------------------------------------------------------
  * KEY CONCEPTS:
  *
+ * - Arrays
+ * - For loop
  * - While loop
- * - Modulo operator (%)
  * - Integer division (/)
- * - Divisibility
- * - Conditional statements
- * - Counter variable
+ * - Modulo operator (%)
+ * - Counter variables
+ * - Temporary variables
  *
  * ============================================================
  */
 
 class Solution {
-    public int countDigits(int num) {
+    public int findNumbers(int[] nums) {
 
-        int temp = num;
-        int ans = 0;
-        int last = 0;
+        int count = 0;
 
-        while(temp != 0) {
+        for(int i = 0; i < nums.length; i++) {
 
-            last = temp % 10;
+            int temp = nums[i];
+            int digcount = 0;
 
-            if(last != 0 && num % last == 0) {
-                ans++;
+            while(temp > 0) {
+                digcount++;
+                temp = temp / 10;
             }
 
-            temp = temp / 10;
+            if(digcount % 2 == 0) {
+                count++;
+            }
         }
 
-        return ans;
+        return count;
     }
 }
